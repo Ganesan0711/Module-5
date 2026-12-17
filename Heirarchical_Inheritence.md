@@ -1,106 +1,105 @@
-
 # Hierarchical Inheritance in Python
 
+This Python project demonstrates **Hierarchical Inheritance** using a base class `Details` and two derived classes `Employee` and `Patient`. The program collects and displays details for both employees and patients.
+
 ## 🎯 Aim
-To write a Python program using hierarchical inheritance to input and display Employee and Patient details.
+
+To write a Python program that uses **Hierarchical Inheritance** to input and display **Employee** and **Patient** details.
 
 ## 📘 Description
+
 - **Base Class:** `Details`
-  - Stores common attributes: `name` and `age`.
-  - Provides methods: `getName()` and `getAge()`.
+  - Stores common attributes: `name`, `age`
+  - Provides methods: `getName()`, `getAge()`
+
 - **Derived Class 1:** `Employee`
-  - Inherits from `Details`.
-  - Adds `employee_id` and `department`.
-  - Method: `getEmployeeDetails()`.
+  - Inherits from `Details`
+  - Adds: `employee_id`, `department`
+  - Method: `getEmployeeDetails()`
+
 - **Derived Class 2:** `Patient`
-  - Inherits from `Details`.
-  - Adds `patient_id` and `disease`.
-  - Method: `getPatientDetails()`.
+  - Inherits from `Details`
+  - Adds: `patient_id`, `disease`
+  - Method: `getPatientDetails()`
 
 ## 🧠 Algorithm
-1. Create a base class named `Details`.
-2. Define common attributes such as name and age.
-3. Create the `Employee` class inheriting from `Details`.
-4. Create the `Patient` class inheriting from `Details`.
-5. Get employee and patient details from the user.
-6. Display the employee details.
-7. Display the patient details.
 
-## 💻 Program
+1. Create base class `Details` with common attributes.
+2. Create `Employee` class extending `Details`, adding employee-specific data.
+3. Create `Patient` class extending `Details`, adding patient-specific data.
+4. Get user input for employee and patient data.
+5. Display collected information using class methods.
+
+## Program
 
 ```python
+
 class Details:
-    def getName(self):
-        self.name = input("Enter name: ")
+    def __init__(self):
+        self.__id="<No Id>"
+        self.__name="<No Name>"
+        self.__gender="<No Gender>"
+    def setData(self,id,name,gender):
+        self.__id=id
+        self.__name=name
+        self.__gender=gender
+    def showData(self):
+        print("Id: ",self.__id)
+        print("Name: ", self.__name)
+        print("Gender: ", self.__gender)
 
-    def getAge(self):
-        self.age = int(input("Enter age: "))
+class Employee(Details): #Inheritance
+    def __init__(self):
+        self.__company="<No Company>"
+        self.__dept="<No Dept>"
+    def setEmployee(self,id,name,gender,comp,dept):
+        self.setData(id,name,gender)
+        self.__company=comp
+        self.__dept=dept
+    def showEmployee(self):
+        self.showData()
+        print("Hospital: ", self.__company)
+        print("Department: ", self.__dept)
 
+class Patient(Details): #Inheritance
+    def __init__(self):
+        self.__hospital="<No Hospital>"
+        self.__dept="<No Dept>"
+    def setEmployee(self,id,name,gender,hos,dept):
+        self.setData(id,name,gender)
+        self.__hospital=hos
+        self.__dept=dept
+    def showEmployee(self):
+        self.showData()
+        print("Hospital: ", self.__hospital)
+        print("Department: ", self.__dept)
 
-class Employee(Details):
-    def getEmployeeDetails(self):
-        self.getName()
-        self.getAge()
-        self.employee_id = input("Enter employee ID: ")
-        self.department = input("Enter department: ")
+id=int(input())
+name=input()
+gender=input()
+comp=input()
+dept=input()
+id1=int(input())
+nam=input()
+gen=input()
+hosp=input()
+dep=input()
 
-    def display(self):
-        print("\nEmployee Details")
-        print("Name:", self.name)
-        print("Age:", self.age)
-        print("Employee ID:", self.employee_id)
-        print("Department:", self.department)
-
-
-class Patient(Details):
-    def getPatientDetails(self):
-        self.getName()
-        self.getAge()
-        self.patient_id = input("Enter patient ID: ")
-        self.disease = input("Enter disease: ")
-
-    def display(self):
-        print("\nPatient Details")
-        print("Name:", self.name)
-        print("Age:", self.age)
-        print("Patient ID:", self.patient_id)
-        print("Disease:", self.disease)
-
-
-emp = Employee()
-emp.getEmployeeDetails()
-emp.display()
-
-pat = Patient()
-pat.getPatientDetails()
-pat.display()
+print("Doctor Object")
+e=Employee()
+e.setEmployee(id,name,gender,comp,dept)
+e.showEmployee()
+print("\nPatient Object")
+d = Patient()
+d.setEmployee(id1, nam, gen, hosp, dep)
+d.showEmployee()
 ```
 
-## 🧪 Sample Output
+## Sample Output
 
-```text
-Enter name: Ganesh
-Enter age: 21
-Enter employee ID: E101
-Enter department: Mechanical
+![image](https://github.com/user-attachments/assets/45c89888-05d0-4b1f-ad2d-0e74a51cfb21)
 
-Employee Details
-Name: Ganesh
-Age: 21
-Employee ID: E101
-Department: Mechanical
+## Result
 
-Enter name: Kumar
-Enter age: 40
-Enter patient ID: P101
-Enter disease: Fever
+Thus the program that uses **Hierarchical Inheritance** to input and display **Employee** and **Patient** details hase been executed successfully.
 
-Patient Details
-Name: Kumar
-Age: 40
-Patient ID: P101
-Disease: Fever
-```
-
-## ✅ Result
-Thus, the Python program to demonstrate hierarchical inheritance using a base class `Details` and derived classes `Employee` and `Patient` was executed successfully.
